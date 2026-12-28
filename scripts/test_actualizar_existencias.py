@@ -92,6 +92,23 @@ with tempfile.TemporaryDirectory() as tmpdir:
         resultado4 = json.load(f)
     assert_test(resultado4['4040849']['q'] == 12, 'Encabezados con otras mayúsculas o espacios también funcionan')
 
+    # ── Formato del 28-dic-2026: columnas Tipo/Plant/Storage Location y "Canitdad" (con la errata) ──
+    df_dic = pd.DataFrame({
+        'Material': ['4040849', '4040850'],
+        'Tipo': ['Refacc', 'Refacc'],
+        'desc': ['BLADE, SQGE, FRONT, 788L', 'OTRA'],
+        'Plant': ['MX10', 'MX10'],
+        'Storage Location': ['AFS', 'AFS'],
+        'Base Unit of Measure': ['PC', 'PC'],
+        'Canitdad': [41, 2]
+    })
+    df_dic.to_excel(excel_path, index=False)
+    actualizar(parts_path, excel_path, salida_path)
+    with open(salida_path, encoding='utf-8') as f:
+        resultado5 = json.load(f)
+    assert_test(resultado5['4040849']['q'] == 41, 'Formato 28-dic: la columna "Canitdad" (con errata) se toma como cantidad (41)')
+    assert_test(resultado5['9999999']['q'] == 0, 'Formato 28-dic: lo que no aparece sigue quedando en 0')
+
     # ── Si falta la columna de cantidad, el error debe ser claro (no un KeyError críptico) ──
     pd.DataFrame({'Material': [4040849], 'otra': [1]}).to_excel(excel_path, index=False)
     mensaje = ''
