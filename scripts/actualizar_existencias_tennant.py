@@ -12,7 +12,8 @@ Reglas:
 - Si el Excel trae un Material que NO existe en parts.json (código nuevo que no está
   en el catálogo), se reporta aparte para que Carlos decida si hay que agregarlo.
 - La columna de cantidad puede llamarse "cantidad" (formato anterior) o "Unrestricted"
-  (formato desde el 19-oct-2026). Se aceptan ambas, sin importar mayúsculas.
+  (formato desde el 19-oct-2026) o "Canitdad" (con la errata, formato del 28-dic-2026).
+  Se aceptan todas, sin importar mayúsculas.
 """
 import sys
 import json
@@ -23,6 +24,7 @@ ALIAS_COLUMNAS = {
     'material': 'Material',
     'cantidad': 'cantidad',
     'unrestricted': 'cantidad',
+    'canitdad': 'cantidad',  # así vino escrito en el Excel del 28-dic-2026 (con la errata de Tennant)
 }
 
 
